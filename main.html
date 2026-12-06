@@ -11,24 +11,25 @@
        OpenID Connect defines a protocol for an end-user to use an OpenID Provider (OP) to log in to a Relying Party (RP) and assert Claims about the end-user using an ID Token. RPs will often use the identity Claims about the user to implicitly (or explicitly) establish an Account for the user at the RP 
        OpenID Provider Commands complements OpenID Connect by introducing a set of Commands for an OP to directly manage an end-user Account at an RP. These Commands enable an OP to activate, maintain, suspend, reactivate, archive, restore, delete, audit, invalidate an end-user Account, and migrate authentication of an existing account. Command Tokens build on the OpenID Connect ID Token schema and verification, simplifying adoption by RPs. 
     " name="description">
-<meta content="xml2rfc 3.31.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="security" name="keyword">
 <meta content="openid" name="keyword">
 <meta content="lifecycle" name="keyword">
-<meta name="ietf.draft">
+<meta content="openid-connect-commands-1_0" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.31.0
-    Python 3.10.18
-    ConfigArgParse 1.7.1
+  xml2rfc 3.35.0
+    Python 3.10.22
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
-    intervaltree 3.1.0
+    intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.0.2
-    platformdirs 4.5.0
-    pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.32.5
-    wcwidth 0.2.14
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.12.4
+    pycountry 26.2.16
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="openid-provider-commands-1_0.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -353,6 +354,10 @@ table p {
   /* XXX to avoid bottom margin on table row signifiers. If paragraphs should
      be allowed within tables more generally, it would be far better to select on a class. */
   margin: 0;
+}
+sub,
+sup {
+ white-space: nowrap;
 }
 
 /* pilcrow */
@@ -1061,6 +1066,9 @@ aside > p {
   figcaption, table caption {
     page-break-before: avoid;
   }
+  table {
+    page-break-inside: avoid;
+  }
 }
 /* Font size adjustments for print */
 @media print {
@@ -1219,7 +1227,7 @@ li > p:last-of-type:only-child {
 <thead><tr>
 <td class="left"></td>
 <td class="center">openid-provider-commands</td>
-<td class="right">October 2025</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Hardt &amp; McGuinness</td>
@@ -1234,7 +1242,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">OpenID Connect</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2025-10-21" class="published">21 October 2025</time>
+<time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
@@ -1713,28 +1721,28 @@ the use of <em>this fixed-width font</em>.<a href="#section-1.1-3" class="pilcro
         </h3>
 <ul class="normal">
 <li class="normal" id="section-2.1-1.1">
-            <p id="section-2.1-1.1.1"><strong><code>aud_sub</code></strong>: The RP’s internal identifier for the Account (learned via account resolution). Enables the RP to use its native identifier rather than the (<code>iss</code>,<code>sub</code>) pair for lookups.<a href="#section-2.1-1.1.1" class="pilcrow">¶</a></p>
+            <strong><code>aud_sub</code></strong>: The RP’s internal identifier for the Account (learned via account resolution). Enables the RP to use its native identifier rather than the (<code>iss</code>,<code>sub</code>) pair for lookups.<a href="#section-2.1-1.1" class="pilcrow">¶</a>
 </li>
           <li class="normal" id="section-2.1-1.2">
-            <p id="section-2.1-1.2.1"><strong><code>aud</code></strong>: Audience for the token; the RP Command Endpoint URL.<a href="#section-2.1-1.2.1" class="pilcrow">¶</a></p>
+            <strong><code>aud</code></strong>: Audience for the token; the RP Command Endpoint URL.<a href="#section-2.1-1.2" class="pilcrow">¶</a>
 </li>
           <li class="normal" id="section-2.1-1.3">
             <p id="section-2.1-1.3.1"><strong><code>authentication_provider</code></strong>: A string indicating which party can authenticate the user. Values include:<a href="#section-2.1-1.3.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-2.1-1.3.2.1">
-                <p id="section-2.1-1.3.2.1.1"><code>rp</code>: Only the RP authenticates<a href="#section-2.1-1.3.2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact normal">
+<li class="compact normal" id="section-2.1-1.3.2.1">
+                <code>rp</code>: Only the RP authenticates<a href="#section-2.1-1.3.2.1" class="pilcrow">¶</a>
 </li>
-              <li class="normal" id="section-2.1-1.3.2.2">
-                <p id="section-2.1-1.3.2.2.1"><code>op</code>: Only the OP authenticates<a href="#section-2.1-1.3.2.2.1" class="pilcrow">¶</a></p>
+              <li class="compact normal" id="section-2.1-1.3.2.2">
+                <code>op</code>: Only the OP authenticates<a href="#section-2.1-1.3.2.2" class="pilcrow">¶</a>
 </li>
-              <li class="normal" id="section-2.1-1.3.2.3">
-                <p id="section-2.1-1.3.2.3.1"><code>op_migration</code>: Both RP and OP can authenticate (temporary migration state)<a href="#section-2.1-1.3.2.3.1" class="pilcrow">¶</a></p>
+              <li class="compact normal" id="section-2.1-1.3.2.3">
+                <code>op_migration</code>: Both RP and OP can authenticate (temporary migration state)<a href="#section-2.1-1.3.2.3" class="pilcrow">¶</a>
 </li>
-              <li class="normal" id="section-2.1-1.3.2.4">
-                <p id="section-2.1-1.3.2.4.1"><code>external</code>: Authentication is by an external provider<a href="#section-2.1-1.3.2.4.1" class="pilcrow">¶</a></p>
+              <li class="compact normal" id="section-2.1-1.3.2.4">
+                <code>external</code>: Authentication is by an external provider<a href="#section-2.1-1.3.2.4" class="pilcrow">¶</a>
 </li>
-              <li class="normal" id="section-2.1-1.3.2.5">
-                <p id="section-2.1-1.3.2.5.1"><code>unknown</code>: Authentication provider is unknown or undisclosed<a href="#section-2.1-1.3.2.5.1" class="pilcrow">¶</a></p>
+              <li class="compact normal" id="section-2.1-1.3.2.5">
+                <code>unknown</code>: Authentication provider is unknown or undisclosed<a href="#section-2.1-1.3.2.5" class="pilcrow">¶</a>
 </li>
             </ul>
 </li>
@@ -1773,59 +1781,59 @@ the use of <em>this fixed-width font</em>.<a href="#section-1.1-3" class="pilcro
         <h3 id="name-properties-in-responses">
 <a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-properties-in-responses" class="section-name selfRef">Properties in Responses</a>
         </h3>
-<ul class="normal">
-<li class="normal" id="section-2.2-1.1">
-            <p id="section-2.2-1.1.1"><strong><code>account_state</code></strong>: The Account’s state after processing. Supported states include <code>unknown</code>, <code>active</code>, <code>suspended</code>, and <code>archived</code>.<a href="#section-2.2-1.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-2.2-1.1">
+            <strong><code>account_state</code></strong>: The Account’s state after processing. Supported states include <code>unknown</code>, <code>active</code>, <code>suspended</code>, and <code>archived</code>.<a href="#section-2.2-1.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.2">
-            <p id="section-2.2-1.2.1"><strong><code>aud_sub_required</code></strong>: Boolean indicating if the RP requires <code>aud_sub</code> in Account Commands.<a href="#section-2.2-1.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.2">
+            <strong><code>aud_sub_required</code></strong>: Boolean indicating if the RP requires <code>aud_sub</code> in Account Commands.<a href="#section-2.2-1.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.3">
-            <p id="section-2.2-1.3.1"><strong><code>aud_sub</code></strong>: See definition under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.3">
+            <strong><code>aud_sub</code></strong>: See definition under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.3" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.4">
-            <p id="section-2.2-1.4.1"><strong><code>authentication_provider</code></strong>: See definition and allowed values under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.4.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.4">
+            <strong><code>authentication_provider</code></strong>: See definition and allowed values under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.4" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.5">
-            <p id="section-2.2-1.5.1"><strong><code>client_id</code></strong>: See definition under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.5.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.5">
+            <strong><code>client_id</code></strong>: See definition under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.5" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.6">
-            <p id="section-2.2-1.6.1"><strong><code>command_endpoint</code></strong>: The RP’s Command Endpoint URL.<a href="#section-2.2-1.6.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.6">
+            <strong><code>command_endpoint</code></strong>: The RP’s Command Endpoint URL.<a href="#section-2.2-1.6" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.7">
-            <p id="section-2.2-1.7.1"><strong><code>commands_supported</code></strong>: Array of command names supported by the RP.<a href="#section-2.2-1.7.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.7">
+            <strong><code>commands_supported</code></strong>: Array of command names supported by the RP.<a href="#section-2.2-1.7" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.8">
-            <p id="section-2.2-1.8.1"><strong><code>context</code></strong>: A JSON object containing contextual values for the response (e.g., <code>iss</code>, <code>tenant</code>).<a href="#section-2.2-1.8.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.8">
+            <strong><code>context</code></strong>: A JSON object containing contextual values for the response (e.g., <code>iss</code>, <code>tenant</code>).<a href="#section-2.2-1.8" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.9">
-            <p id="section-2.2-1.9.1"><strong><code>error_description</code></strong>: Human-readable description of the error.<a href="#section-2.2-1.9.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.9">
+            <strong><code>error_description</code></strong>: Human-readable description of the error.<a href="#section-2.2-1.9" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.10">
-            <p id="section-2.2-1.10.1"><strong><code>error</code></strong>: Error code indicating the type of error encountered.<a href="#section-2.2-1.10.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.10">
+            <strong><code>error</code></strong>: Error code indicating the type of error encountered.<a href="#section-2.2-1.10" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.11">
-            <p id="section-2.2-1.11.1"><strong><code>last_access</code></strong>: NumericDate of last account access (seconds since 1970-01-01T00:00:00Z UTC).<a href="#section-2.2-1.11.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.11">
+            <strong><code>last_access</code></strong>: NumericDate of last account access (seconds since 1970-01-01T00:00:00Z UTC).<a href="#section-2.2-1.11" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.12">
+          <li class="compact" id="section-2.2-1.12">
             <p id="section-2.2-1.12.1"><strong><code>roles</code></strong>: Array of role objects with:<a href="#section-2.2-1.12.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-2.2-1.12.2.1">
-                <p id="section-2.2-1.12.2.1.1"><code>id</code>: RP-unique role identifier<a href="#section-2.2-1.12.2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-2.2-1.12.2.1">
+                <code>id</code>: RP-unique role identifier<a href="#section-2.2-1.12.2.1" class="pilcrow">¶</a>
 </li>
-              <li class="normal" id="section-2.2-1.12.2.2">
-                <p id="section-2.2-1.12.2.2.1"><code>display</code>: Human-readable role name<a href="#section-2.2-1.12.2.2.1" class="pilcrow">¶</a></p>
+              <li class="compact" id="section-2.2-1.12.2.2">
+                <code>display</code>: Human-readable role name<a href="#section-2.2-1.12.2.2" class="pilcrow">¶</a>
 </li>
-              <li class="normal" id="section-2.2-1.12.2.3">
-                <p id="section-2.2-1.12.2.3.1"><code>description</code> (optional): Role description<a href="#section-2.2-1.12.2.3.1" class="pilcrow">¶</a></p>
+              <li class="compact" id="section-2.2-1.12.2.3">
+                <code>description</code> (optional): Role description<a href="#section-2.2-1.12.2.3" class="pilcrow">¶</a>
 </li>
             </ul>
 </li>
-          <li class="normal" id="section-2.2-1.13">
-            <p id="section-2.2-1.13.1"><strong><code>sub</code></strong>: See definition under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.13.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.13">
+            <strong><code>sub</code></strong>: See definition under <a href="#claims-in-command-tokens">Claims in Command Tokens</a>.<a href="#section-2.2-1.13" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-2.2-1.14">
-            <p id="section-2.2-1.14.1"><strong><code>total_accounts</code></strong>: Total number of <code>account-state</code> events sent in a streaming response.<a href="#section-2.2-1.14.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-2.2-1.14">
+            <strong><code>total_accounts</code></strong>: Total number of <code>account-state</code> events sent in a streaming response.<a href="#section-2.2-1.14" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-2.2-2">For requirement levels for each claim/property in a specific command or response, see the corresponding sections in this specification.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
@@ -1924,23 +1932,19 @@ to trigger different runtime behaviors.<a href="#section-4-5" class="pilcrow">¶
 <ul class="normal">
 <li class="normal" id="section-5-5.1">
           <p id="section-5-5.1.1">Account Command baseline claims:<a href="#section-5-5.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5-5.1.2.1">
-              <p id="section-5-5.1.2.1.1">REQUIRED: <code>iss</code>, <code>aud</code> (Command Endpoint), <code>client_id</code>, <code>iat</code>, <code>exp</code>, <code>jti</code>, <code>command</code>, <code>tenant</code>, <code>sub</code><a href="#section-5-5.1.2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact normal">
+<li class="compact normal" id="section-5-5.1.2.1">REQUIRED: <code>iss</code>, <code>aud</code> (Command Endpoint), <code>client_id</code>, <code>iat</code>, <code>exp</code>, <code>jti</code>, <code>command</code>, <code>tenant</code>, <code>sub</code><a href="#section-5-5.1.2.1" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-5-5.1.2.2">
-              <p id="section-5-5.1.2.2.1">OPTIONAL: <code>aud_sub</code><a href="#section-5-5.1.2.2.1" class="pilcrow">¶</a></p>
+            <li class="compact normal" id="section-5-5.1.2.2">OPTIONAL: <code>aud_sub</code><a href="#section-5-5.1.2.2" class="pilcrow">¶</a>
 </li>
           </ul>
 </li>
         <li class="normal" id="section-5-5.2">
           <p id="section-5-5.2.1">Tenant Command baseline claims:<a href="#section-5-5.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5-5.2.2.1">
-              <p id="section-5-5.2.2.1.1">REQUIRED: <code>iss</code>, <code>aud</code> (Command Endpoint), <code>client_id</code>, <code>iat</code>, <code>exp</code>, <code>jti</code>, <code>command</code>, <code>tenant</code><a href="#section-5-5.2.2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact normal">
+<li class="compact normal" id="section-5-5.2.2.1">REQUIRED: <code>iss</code>, <code>aud</code> (Command Endpoint), <code>client_id</code>, <code>iat</code>, <code>exp</code>, <code>jti</code>, <code>command</code>, <code>tenant</code><a href="#section-5-5.2.2.1" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-5-5.2.2.2">
-              <p id="section-5-5.2.2.2.1">PROHIBITED: <code>sub</code>, <code>aud_sub</code><a href="#section-5-5.2.2.2.1" class="pilcrow">¶</a></p>
+            <li class="compact normal" id="section-5-5.2.2.2">PROHIBITED: <code>sub</code>, <code>aud_sub</code><a href="#section-5-5.2.2.2" class="pilcrow">¶</a>
 </li>
           </ul>
 </li>
@@ -2058,27 +2062,27 @@ to trigger different runtime behaviors.<a href="#section-4-5" class="pilcrow">¶
 <a href="#section-6.1.1" class="section-number selfRef">6.1.1. </a><a href="#name-temporary-states-for-asynch" class="section-name selfRef">Temporary States for Asynchronous Processing</a>
           </h4>
 <p id="section-6.1.1-1">When the RP accepts an Asynchronous Command (responding with HTTP 202 Accepted), the Account MAY enter a temporary “pending” state to indicate that processing is in progress. These temporary states are not steady states in the identity register; they exist only while work is ongoing and are cleared upon completion. The following temporary states are defined:<a href="#section-6.1.1-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.1.1-2.1">
-              <p id="section-6.1.1-2.1.1"><code>activate_pending</code><a href="#section-6.1.1-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.1.1-2.1">
+              <code>activate_pending</code><a href="#section-6.1.1-2.1" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-6.1.1-2.2">
-              <p id="section-6.1.1-2.2.1"><code>maintain_pending</code><a href="#section-6.1.1-2.2.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-6.1.1-2.2">
+              <code>maintain_pending</code><a href="#section-6.1.1-2.2" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-6.1.1-2.3">
-              <p id="section-6.1.1-2.3.1"><code>suspend_pending</code><a href="#section-6.1.1-2.3.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-6.1.1-2.3">
+              <code>suspend_pending</code><a href="#section-6.1.1-2.3" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-6.1.1-2.4">
-              <p id="section-6.1.1-2.4.1"><code>reactivate_pending</code><a href="#section-6.1.1-2.4.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-6.1.1-2.4">
+              <code>reactivate_pending</code><a href="#section-6.1.1-2.4" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-6.1.1-2.5">
-              <p id="section-6.1.1-2.5.1"><code>archive_pending</code><a href="#section-6.1.1-2.5.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-6.1.1-2.5">
+              <code>archive_pending</code><a href="#section-6.1.1-2.5" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-6.1.1-2.6">
-              <p id="section-6.1.1-2.6.1"><code>restore_pending</code><a href="#section-6.1.1-2.6.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-6.1.1-2.6">
+              <code>restore_pending</code><a href="#section-6.1.1-2.6" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-6.1.1-2.7">
-              <p id="section-6.1.1-2.7.1"><code>delete_pending</code><a href="#section-6.1.1-2.7.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-6.1.1-2.7">
+              <code>delete_pending</code><a href="#section-6.1.1-2.7" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="section-6.1.1-3">Semantics:
@@ -2096,15 +2100,15 @@ to trigger different runtime behaviors.<a href="#section-4-5" class="pilcrow">¶
 <a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-success-response" class="section-name selfRef">Success Response</a>
         </h3>
 <p id="section-6.2-1">When an RP successfully processes an Account Command, the RP returns an <code>HTTP 200 OK</code> response and a JSON object containing the following properties:<a href="#section-6.2-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.2-2.1">
-            <p id="section-6.2-2.1.1"><code>sub</code> — REQUIRED — the <code>sub</code> provided in the request<a href="#section-6.2-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.2-2.1">
+            <code>sub</code> — REQUIRED — the <code>sub</code> provided in the request<a href="#section-6.2-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-6.2-2.2">
-            <p id="section-6.2-2.2.1"><code>account_state</code> — REQUIRED — the state of the Account after processing<a href="#section-6.2-2.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-6.2-2.2">
+            <code>account_state</code> — REQUIRED — the state of the Account after processing<a href="#section-6.2-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-6.2-2.3">
-            <p id="section-6.2-2.3.1"><code>aud_sub</code> — OPTIONAL — included if the RP has set <code>aud_sub_required</code> in its metadata<a href="#section-6.2-2.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-6.2-2.3">
+            <code>aud_sub</code> — OPTIONAL — included if the RP has set <code>aud_sub_required</code> in its metadata<a href="#section-6.2-2.3" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-6.2-3">Following is a non-normative response body to a successful Activate Command:<a href="#section-6.2-3" class="pilcrow">¶</a></p>
@@ -2123,15 +2127,15 @@ to trigger different runtime behaviors.<a href="#section-4-5" class="pilcrow">¶
 <a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-incompatible-state-response" class="section-name selfRef">Incompatible State Response</a>
         </h3>
 <p id="section-6.3-1">If the Account is in an incompatible state in the identity register for the Account Command, the RP returns an HTTP 409 Conflict and a JSON object containing:<a href="#section-6.3-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.3-2.1">
-            <p id="section-6.3-2.1.1"><code>account_state</code> — REQUIRED — the current state of the Account in the identity register<a href="#section-6.3-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.3-2.1">
+            <code>account_state</code> — REQUIRED — the current state of the Account in the identity register<a href="#section-6.3-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-6.3-2.2">
-            <p id="section-6.3-2.2.1"><code>error</code> — REQUIRED — set to the value <code>incompatible_state</code><a href="#section-6.3-2.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-6.3-2.2">
+            <code>error</code> — REQUIRED — set to the value <code>incompatible_state</code><a href="#section-6.3-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-6.3-2.3">
-            <p id="section-6.3-2.3.1"><code>sub</code> — REQUIRED — the <code>sub</code> provided in the request<a href="#section-6.3-2.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-6.3-2.3">
+            <code>sub</code> — REQUIRED — the <code>sub</code> provided in the request<a href="#section-6.3-2.3" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-6.3-3">Following is a non-normative response to an unsuccessful Restore Command where the Account was in the <strong>suspended</strong> state:<a href="#section-6.3-3" class="pilcrow">¶</a></p>
@@ -2267,20 +2271,18 @@ The OP MAY send this Command when it suspects a previous OpenID Connect ID Token
         </h3>
 <p id="section-6.14-1">Identified by the <code>migrate</code> or <code>migrate_async</code> value in the <code>command</code> claim in a Command Token.<a href="#section-6.14-1" class="pilcrow">¶</a></p>
 <p id="section-6.14-2">The OP sends this Command to request to become the authentication provider for an existing Account. The Command Token MUST include the following additional claim:<a href="#section-6.14-2" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.14-3.1">
-            <p id="section-6.14-3.1.1"><strong>authentication_provider</strong><br>
+<ul class="compact">
+<li class="compact" id="section-6.14-3.1">
+            <strong>authentication_provider</strong><br>
 REQUIRED.<br>
-A JSON string indicating the requested authentication provider status. MUST be set to <code>op</code> if the OP wants to become the sole authentication provider for the Account, or <code>op_migration</code> if the OP wants to enable dual authentication where both the OP and existing authentication methods remain valid.<a href="#section-6.14-3.1.1" class="pilcrow">¶</a></p>
+A JSON string indicating the requested authentication provider status. MUST be set to <code>op</code> if the OP wants to become the sole authentication provider for the Account, or <code>op_migration</code> if the OP wants to enable dual authentication where both the OP and existing authentication methods remain valid.<a href="#section-6.14-3.1" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-6.14-4">The RP processes the Migrate Command based on the current authentication provider status of the Account and organizational policies:<a href="#section-6.14-4" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.14-5.1">
-            <p id="section-6.14-5.1.1">If <code>authentication_provider</code> is <code>op</code> and the RP allows the migration, the RP updates the Account's authentication provider status to <code>op</code>, disabling other authentication methods.<a href="#section-6.14-5.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.14-5.1">If <code>authentication_provider</code> is <code>op</code> and the RP allows the migration, the RP updates the Account's authentication provider status to <code>op</code>, disabling other authentication methods.<a href="#section-6.14-5.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-6.14-5.2">
-            <p id="section-6.14-5.2.1">If <code>authentication_provider</code> is <code>op_migration</code> and the RP supports dual authentication, the RP adds the OP as an additional authentication provider while maintaining existing authentication methods. Dual authentication with <code>op_migration</code> SHOULD be a temporary state used to provide a seamless migration from RP to OP as the authentication provider.<a href="#section-6.14-5.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-6.14-5.2">If <code>authentication_provider</code> is <code>op_migration</code> and the RP supports dual authentication, the RP adds the OP as an additional authentication provider while maintaining existing authentication methods. Dual authentication with <code>op_migration</code> SHOULD be a temporary state used to provide a seamless migration from RP to OP as the authentication provider.<a href="#section-6.14-5.2" class="pilcrow">¶</a>
 </li>
         </ul>
 <div id="access-denied-error">
@@ -2325,27 +2327,27 @@ A JSON string indicating the requested authentication provider status. MUST be s
 <a href="#section-7.1.1" class="section-number selfRef">7.1.1. </a><a href="#name-op-metadata-object" class="section-name selfRef">OP Metadata Object</a>
           </h4>
 <p id="section-7.1.1-1">The <code>metadata</code> claim in the Metadata Command contains a JSON object with the following fields:<a href="#section-7.1.1-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7.1.1-2.1">
-              <p id="section-7.1.1-2.1.1"><code>notification_endpoint</code> — OPTIONAL — HTTPS URL for the OP notification endpoint that RPs can use to send notifications.<a href="#section-7.1.1-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.1.1-2.1">
+              <code>notification_endpoint</code> — OPTIONAL — HTTPS URL for the OP notification endpoint that RPs can use to send notifications.<a href="#section-7.1.1-2.1" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-7.1.1-2.2">
-              <p id="section-7.1.1-2.2.1"><code>domains</code> — OPTIONAL — Array of strings. Email or DNS domains associated with the Tenant (for discovery, correlation, or scoping at the RP).<a href="#section-7.1.1-2.2.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-7.1.1-2.2">
+              <code>domains</code> — OPTIONAL — Array of strings. Email or DNS domains associated with the Tenant (for discovery, correlation, or scoping at the RP).<a href="#section-7.1.1-2.2" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-7.1.1-2.3">
-              <p id="section-7.1.1-2.3.1"><code>claims_supported</code> — OPTIONAL — Array of strings. Claim names the OP may include in Account Commands or expect back in responses.<a href="#section-7.1.1-2.3.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-7.1.1-2.3">
+              <code>claims_supported</code> — OPTIONAL — Array of strings. Claim names the OP may include in Account Commands or expect back in responses.<a href="#section-7.1.1-2.3" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-7.1.1-2.4">
+            <li class="compact" id="section-7.1.1-2.4">
               <p id="section-7.1.1-2.4.1"><code>groups</code> — OPTIONAL — Array of group objects. Each object has:<a href="#section-7.1.1-2.4.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7.1.1-2.4.2.1">
-                  <p id="section-7.1.1-2.4.2.1.1"><code>id</code> — REQUIRED — OP-unique group identifier<a href="#section-7.1.1-2.4.2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.1.1-2.4.2.1">
+                  <code>id</code> — REQUIRED — OP-unique group identifier<a href="#section-7.1.1-2.4.2.1" class="pilcrow">¶</a>
 </li>
-                <li class="normal" id="section-7.1.1-2.4.2.2">
-                  <p id="section-7.1.1-2.4.2.2.1"><code>display</code> — REQUIRED — Human-readable group name<a href="#section-7.1.1-2.4.2.2.1" class="pilcrow">¶</a></p>
+                <li class="compact" id="section-7.1.1-2.4.2.2">
+                  <code>display</code> — REQUIRED — Human-readable group name<a href="#section-7.1.1-2.4.2.2" class="pilcrow">¶</a>
 </li>
-                <li class="normal" id="section-7.1.1-2.4.2.3">
-                  <p id="section-7.1.1-2.4.2.3.1"><code>description</code> — OPTIONAL — Group description<a href="#section-7.1.1-2.4.2.3.1" class="pilcrow">¶</a></p>
+                <li class="compact" id="section-7.1.1-2.4.2.3">
+                  <code>description</code> — OPTIONAL — Group description<a href="#section-7.1.1-2.4.2.3" class="pilcrow">¶</a>
 </li>
               </ul>
 </li>
@@ -2400,18 +2402,18 @@ A JSON string indicating the requested authentication provider status. MUST be s
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-metadata-response" class="section-name selfRef">Metadata Response</a>
         </h3>
 <p id="section-7.2-1">If the Command Token is valid, the RP responds with an <code>application/json</code> media type that MUST include:<a href="#section-7.2-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7.2-2.1">
-            <p id="section-7.2-2.1.1"><code>context</code> (REQUIRED): A JSON object containing <code>iss</code> and <code>tenant</code> values from the Command Token.<a href="#section-7.2-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.2-2.1">
+            <code>context</code> (REQUIRED): A JSON object containing <code>iss</code> and <code>tenant</code> values from the Command Token.<a href="#section-7.2-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.2-2.2">
-            <p id="section-7.2-2.2.1"><code>commands_supported</code> (REQUIRED): A JSON array of Commands the RP supports. The <code>metadata</code> value MUST be included.<a href="#section-7.2-2.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.2-2.2">
+            <code>commands_supported</code> (REQUIRED): A JSON array of Commands the RP supports. The <code>metadata</code> value MUST be included.<a href="#section-7.2-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.2-2.3">
-            <p id="section-7.2-2.3.1"><code>command_endpoint</code> (REQUIRED): The RP's Command Endpoint. This is the URL the Command Token was sent to.<a href="#section-7.2-2.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.2-2.3">
+            <code>command_endpoint</code> (REQUIRED): The RP's Command Endpoint. This is the URL the Command Token was sent to.<a href="#section-7.2-2.3" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.2-2.4">
-            <p id="section-7.2-2.4.1"><code>client_id</code> (REQUIRED): The <code>client_id</code> for the RP.<a href="#section-7.2-2.4.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.2-2.4">
+            <code>client_id</code> (REQUIRED): The <code>client_id</code> for the RP.<a href="#section-7.2-2.4" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-7.2-3">The response MAY also include:
@@ -2486,15 +2488,15 @@ cause confusion if the Command Response is signed in the future since the <code>
 <a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-streaming-request" class="section-name selfRef">Streaming Request</a>
         </h3>
 <p id="section-7.3-1">All Tenant Commands besides the Metadata Command use <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events">Server-Sent Events</a> (SSE) for the RP to transfer the Command Response. When performing a Streaming Request, the OP MUST include the following HTTP headers when sending the Command Request:<a href="#section-7.3-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7.3-2.1">
-            <p id="section-7.3-2.1.1"><code>Accept</code> with the value of <code>text/event-stream</code> to indicate support for Server-Sent Events.<a href="#section-7.3-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.3-2.1">
+            <code>Accept</code> with the value of <code>text/event-stream</code> to indicate support for Server-Sent Events.<a href="#section-7.3-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.3-2.2">
-            <p id="section-7.3-2.2.1"><code>Cache-Control</code> with the value of <code>no-cache</code> to signal to intermediaries to not cache the response.<a href="#section-7.3-2.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.3-2.2">
+            <code>Cache-Control</code> with the value of <code>no-cache</code> to signal to intermediaries to not cache the response.<a href="#section-7.3-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.3-2.3">
-            <p id="section-7.3-2.3.1"><code>Connection</code> with the value of <code>keep-alive</code> to keep the connection open.<a href="#section-7.3-2.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.3-2.3">
+            <code>Connection</code> with the value of <code>keep-alive</code> to keep the connection open.<a href="#section-7.3-2.3" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-7.3-3">It is RECOMMENDED the OP accept compression of the response by sending the <code>Accept-Encoding</code> HTTP header with the value of <code>gzip</code>, or <code>gzip, br</code>.<a href="#section-7.3-3" class="pilcrow">¶</a></p>
@@ -2520,15 +2522,15 @@ command_token=eyJhbGci ... .eyJpc3Mi ... .T3BlbklE ...
 <a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-streaming-response" class="section-name selfRef">Streaming Response</a>
         </h3>
 <p id="section-7.4-1">The RP sends a Streaming Response to a Streaming Request. In a Streaming Response, the RP uses SSE to stream the Command Response as a sequence of events. If the RP receives a valid Command, it MUST sent the <code>HTTP 200 OK</code> response, followed by the following headers:<a href="#section-7.4-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-7.4-2.1">
-            <p id="section-7.4-2.1.1"><code>Content-Type</code> with the <code>text/event-stream</code> value<a href="#section-7.4-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.4-2.1">
+            <code>Content-Type</code> with the <code>text/event-stream</code> value<a href="#section-7.4-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.4-2.2">
-            <p id="section-7.4-2.2.1"><code>Cache-Control</code> with the <code>no-cache</code> value<a href="#section-7.4-2.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.4-2.2">
+            <code>Cache-Control</code> with the <code>no-cache</code> value<a href="#section-7.4-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-7.4-2.3">
-            <p id="section-7.4-2.3.1"><code>Connection</code> with the <code>keep-alive</code> value<a href="#section-7.4-2.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-7.4-2.3">
+            <code>Connection</code> with the <code>keep-alive</code> value<a href="#section-7.4-2.3" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-7.4-3">If the OP sent a <code>Content-Encoding</code> header in the request with a compression the RP understands, the RP MAY include a <code>Content-Encoding</code> header with one of the OP provided values.<a href="#section-7.4-3" class="pilcrow">¶</a></p>
@@ -2728,27 +2730,27 @@ notification_token=eyJhbGciOiJS...
 <a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-notification-claims" class="section-name selfRef">Notification Claims</a>
         </h3>
 <p id="section-8.2-1">All Notification Tokens MUST include the following claims in the payload:<a href="#section-8.2-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-8.2-2.1">
-            <p id="section-8.2-2.1.1"><code>iss</code> - the RP<a href="#section-8.2-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.2-2.1">
+            <code>iss</code> - the RP<a href="#section-8.2-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-8.2-2.2">
-            <p id="section-8.2-2.2.1"><code>aud</code> - the OP issuer value<a href="#section-8.2-2.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-8.2-2.2">
+            <code>aud</code> - the OP issuer value<a href="#section-8.2-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-8.2-2.3">
-            <p id="section-8.2-2.3.1"><code>client_id</code> - the RP's client_id<a href="#section-8.2-2.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-8.2-2.3">
+            <code>client_id</code> - the RP's client_id<a href="#section-8.2-2.3" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-8.2-2.4">
-            <p id="section-8.2-2.4.1"><code>iat</code> -<a href="#section-8.2-2.4.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-8.2-2.4">
+            <code>iat</code> -<a href="#section-8.2-2.4" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-8.2-2.5">
-            <p id="section-8.2-2.5.1"><code>jti</code> -<a href="#section-8.2-2.5.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-8.2-2.5">
+            <code>jti</code> -<a href="#section-8.2-2.5" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-8.2-2.6">
-            <p id="section-8.2-2.6.1"><code>tenant</code> - the OP tenant<a href="#section-8.2-2.6.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-8.2-2.6">
+            <code>tenant</code> - the OP tenant<a href="#section-8.2-2.6" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-8.2-2.7">
-            <p id="section-8.2-2.7.1"><code>notification</code> - the type of notification (see Notification Types)<a href="#section-8.2-2.7.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-8.2-2.7">
+            <code>notification</code> - the type of notification (see Notification Types)<a href="#section-8.2-2.7" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-8.2-3">If the notification is for the result of an async command, the properties of the async command will also be included as claims.<a href="#section-8.2-3" class="pilcrow">¶</a></p>
@@ -2758,15 +2760,15 @@ notification_token=eyJhbGciOiJS...
 <a href="#section-8.2.1" class="section-number selfRef">8.2.1. </a><a href="#name-notification-types" class="section-name selfRef">Notification Types</a>
           </h4>
 <p id="section-8.2.1-1">The <code>notification</code> claim in the Notification Token payload indicates the type of notification. This specification defines the following values:<a href="#section-8.2.1-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-8.2.1-2.1">
-              <p id="section-8.2.1-2.1.1"><code>metadata_change</code> — RP indicates its metadata has changed. The OP SHOULD initiate a new Metadata Command.<a href="#section-8.2.1-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.2.1-2.1">
+              <code>metadata_change</code> — RP indicates its metadata has changed. The OP SHOULD initiate a new Metadata Command.<a href="#section-8.2.1-2.1" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-8.2.1-2.2">
-              <p id="section-8.2.1-2.2.1"><code>audit_tenant_change</code> — RP indicates there have been changes to the tenant’s accounts. The OP SHOULD initiate a new Audit Tenant Command.<a href="#section-8.2.1-2.2.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-8.2.1-2.2">
+              <code>audit_tenant_change</code> — RP indicates there have been changes to the tenant’s accounts. The OP SHOULD initiate a new Audit Tenant Command.<a href="#section-8.2.1-2.2" class="pilcrow">¶</a>
 </li>
-            <li class="normal" id="section-8.2.1-2.3">
-              <p id="section-8.2.1-2.3.1"><code>*_async_response</code> — RP is sending the final result for an asynchronous command. The asterisk form is a placeholder for the command name (for example: <code>activate_async_response</code>, <code>suspend_async_response</code>).<a href="#section-8.2.1-2.3.1" class="pilcrow">¶</a></p>
+            <li class="compact" id="section-8.2.1-2.3">
+              <code>*_async_response</code> — RP is sending the final result for an asynchronous command. The asterisk form is a placeholder for the command name (for example: <code>activate_async_response</code>, <code>suspend_async_response</code>).<a href="#section-8.2.1-2.3" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="section-8.2.1-3">Additional values MAY be defined by future extensions. The OP MUST ignore unknown notification values.<a href="#section-8.2.1-3" class="pilcrow">¶</a></p>
@@ -2778,9 +2780,8 @@ notification_token=eyJhbGciOiJS...
 <a href="#section-8.2.2" class="section-number selfRef">8.2.2. </a><a href="#name-examples" class="section-name selfRef">Examples</a>
           </h4>
 <p id="section-8.2.2-1">Non-normative examples of Notification Token payloads (JWT Claims Sets):<a href="#section-8.2.2-1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-8.2.2-2.1">
-              <p id="section-8.2.2-2.1.1">metadata_change<a href="#section-8.2.2-2.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.2.2-2.1">metadata_change<a href="#section-8.2.2-2.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <div class="lang-json sourcecode" id="section-8.2.2-3">
@@ -2795,9 +2796,8 @@ notification_token=eyJhbGciOiJS...
 }
 </pre><a href="#section-8.2.2-3" class="pilcrow">¶</a>
 </div>
-<ul class="normal">
-<li class="normal" id="section-8.2.2-4.1">
-              <p id="section-8.2.2-4.1.1">activate<em>async</em>response (successful)<a href="#section-8.2.2-4.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.2.2-4.1">activate_async_response (successful)<a href="#section-8.2.2-4.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <div class="lang-json sourcecode" id="section-8.2.2-5">
@@ -2814,9 +2814,8 @@ notification_token=eyJhbGciOiJS...
 }
 </pre><a href="#section-8.2.2-5" class="pilcrow">¶</a>
 </div>
-<ul class="normal">
-<li class="normal" id="section-8.2.2-6.1">
-              <p id="section-8.2.2-6.1.1">suspend<em>async</em>response (unsuccessful)<a href="#section-8.2.2-6.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.2.2-6.1">suspend_async_response (unsuccessful)<a href="#section-8.2.2-6.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <div class="lang-json sourcecode" id="section-8.2.2-7">
@@ -2900,13 +2899,13 @@ The Command Endpoint MUST NOT include a fragment component.<a href="#section-10-
 <p id="section-10-3">If the RP supports
 <a href="#OpenID.Registration">OpenID Connect Dynamic Client Registration 1.0</a>,
 it uses this metadata value to register the OpenID Provider Command Endpoint:<a href="#section-10-3" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-10-4.1">
-          <p id="section-10-4.1.1"><strong>command_endpoint</strong><br>
+<ul class="compact">
+<li class="compact" id="section-10-4.1">
+          <strong>command_endpoint</strong><br>
 OPTIONAL.<br>
 RP URL that will receive OpenID Provider Commands from the OP.
 This URL MUST use the <code>https</code> scheme
-and MAY contain path, and query parameter components.<a href="#section-10-4.1.1" class="pilcrow">¶</a></p>
+and MAY contain path, and query parameter components.<a href="#section-10-4.1" class="pilcrow">¶</a>
 </li>
       </ul>
 </section>
@@ -2982,27 +2981,27 @@ established by <a href="#RFC7519">RFC7519</a>.<a href="#section-14.1-1" class="p
           <h4 id="name-registry-contents">
 <a href="#section-14.1.1" class="section-number selfRef">14.1.1. </a><a href="#name-registry-contents" class="section-name selfRef">Registry Contents</a>
           </h4>
-<ul class="normal">
-<li class="normal" id="section-14.1.1-1.1">
-              <p id="section-14.1.1-1.1.1"><strong>Claim Name:</strong> <code>command</code><a href="#section-14.1.1-1.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-14.1.1-1.1">
+              <strong>Claim Name:</strong> <code>command</code><a href="#section-14.1.1-1.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="section-14.1.1-2"><strong>Claim Description:</strong>
   An instruction from the <code>iss</code> to the <code>aud</code> of a token.<a href="#section-14.1.1-2" class="pilcrow">¶</a></p>
 <p id="section-14.1.1-3"><strong>Change Controller:</strong> OpenID Foundation<a href="#section-14.1.1-3" class="pilcrow">¶</a></p>
 <p id="section-14.1.1-4"><strong>Specification Document(s):</strong> This document<a href="#section-14.1.1-4" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-14.1.1-5.1">
-              <p id="section-14.1.1-5.1.1"><strong>Claim Name:</strong> <code>tenant</code><a href="#section-14.1.1-5.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-14.1.1-5.1">
+              <strong>Claim Name:</strong> <code>tenant</code><a href="#section-14.1.1-5.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="section-14.1.1-6"><strong>Claim Description:</strong>
   A logically isolated entity within the party identified by the <code>iss</code> of the token.<a href="#section-14.1.1-6" class="pilcrow">¶</a></p>
 <p id="section-14.1.1-7"><strong>Change Controller:</strong> OpenID Foundation<a href="#section-14.1.1-7" class="pilcrow">¶</a></p>
 <p id="section-14.1.1-8"><strong>Specification Document(s):</strong> This document<a href="#section-14.1.1-8" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-14.1.1-9.1">
-              <p id="section-14.1.1-9.1.1"><strong>Claim Name:</strong> <code>metadata</code><a href="#section-14.1.1-9.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-14.1.1-9.1">
+              <strong>Claim Name:</strong> <code>metadata</code><a href="#section-14.1.1-9.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="section-14.1.1-10"><strong>Claim Description:</strong>
@@ -3027,9 +3026,9 @@ established by <a href="#RFC7591">RFC7591</a>.<a href="#section-14.2-1" class="p
           <h4 id="name-registry-contents-2">
 <a href="#section-14.2.1" class="section-number selfRef">14.2.1. </a><a href="#name-registry-contents-2" class="section-name selfRef">Registry Contents</a>
           </h4>
-<ul class="normal">
-<li class="normal" id="section-14.2.1-1.1">
-              <p id="section-14.2.1-1.1.1"><strong>Client Metadata Name:</strong> <code>command_endpoint</code><a href="#section-14.2.1-1.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-14.2.1-1.1">
+              <strong>Client Metadata Name:</strong> <code>command_endpoint</code><a href="#section-14.2.1-1.1" class="pilcrow">¶</a>
 </li>
           </ul>
 <p id="section-14.2.1-2"><strong>Client Metadata Description:</strong>
@@ -3061,42 +3060,42 @@ established by <a href="#RFC7591">RFC7591</a>.<a href="#section-14.2-1" class="p
         <h3 id="name-normative-references">
 <a href="#section-15.1" class="section-number selfRef">15.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
-<ul class="normal">
-<li class="normal" id="section-15.1-1.1">
-            <p id="section-15.1-1.1.1"><strong>[RFC2119]</strong> Bradner, S. “Key words for use in RFCs to Indicate Requirement Levels,” <em>RFC 2119</em>, March 1997.<a href="#section-15.1-1.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-15.1-1.1">
+            <strong>[RFC2119]</strong> Bradner, S. “Key words for use in RFCs to Indicate Requirement Levels,” <em>RFC 2119</em>, March 1997.<a href="#section-15.1-1.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.2">
-            <p id="section-15.1-1.2.1"><strong>[RFC3986]</strong> Berners-Lee, T., Fielding, R., and Masinter, L. “Uniform Resource Identifier (URI): Generic Syntax,” <em>RFC 3986</em>, January 2005.<a href="#section-15.1-1.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.2">
+            <strong>[RFC3986]</strong> Berners-Lee, T., Fielding, R., and Masinter, L. “Uniform Resource Identifier (URI): Generic Syntax,” <em>RFC 3986</em>, January 2005.<a href="#section-15.1-1.2" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.3">
-            <p id="section-15.1-1.3.1"><strong>[RFC6750]</strong> Jones, M., and Hardt, D., “The OAuth 2.0 Authorization Framework: Bearer Token Usage,” <em>RFC 6750</em>, October 2012<a href="#section-15.1-1.3.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.3">
+            <strong>[RFC6750]</strong> Jones, M., and Hardt, D., “The OAuth 2.0 Authorization Framework: Bearer Token Usage,” <em>RFC 6750</em>, October 2012<a href="#section-15.1-1.3" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.4">
-            <p id="section-15.1-1.4.1"><strong>[RFC7519]</strong> Jones, M., Bradley, J., and Sakimura, N. “JSON Web Token (JWT),” <em>RFC 7519</em>, May 2015.<a href="#section-15.1-1.4.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.4">
+            <strong>[RFC7519]</strong> Jones, M., Bradley, J., and Sakimura, N. “JSON Web Token (JWT),” <em>RFC 7519</em>, May 2015.<a href="#section-15.1-1.4" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.5">
-            <p id="section-15.1-1.5.1"><strong>[RFC7591]</strong> Jones, M., Bradley, J., and Sakimura, N. “OAuth 2.0 Dynamic Client Registration Protocol,” <em>RFC 7591</em>, March 2015.<a href="#section-15.1-1.5.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.5">
+            <strong>[RFC7591]</strong> Jones, M., Bradley, J., and Sakimura, N. “OAuth 2.0 Dynamic Client Registration Protocol,” <em>RFC 7591</em>, March 2015.<a href="#section-15.1-1.5" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.6">
-            <p id="section-15.1-1.6.1"><strong>[RFC8414]</strong> Jones, M., and Sakimura, N., “OAuth 2.0 Authorization Server Metadata,” <em>RFC 8414</em>, June 2018.<a href="#section-15.1-1.6.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.6">
+            <strong>[RFC8414]</strong> Jones, M., and Sakimura, N., “OAuth 2.0 Authorization Server Metadata,” <em>RFC 8414</em>, June 2018.<a href="#section-15.1-1.6" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.7">
-            <p id="section-15.1-1.7.1"><strong>[RFC9110]</strong> Fielding, R. “HTTP Semantics,” <em>RFC 9110</em>, June 2022.<a href="#section-15.1-1.7.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.7">
+            <strong>[RFC9110]</strong> Fielding, R. “HTTP Semantics,” <em>RFC 9110</em>, June 2022.<a href="#section-15.1-1.7" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.8">
-            <p id="section-15.1-1.8.1"><strong>[RFC8725]</strong> Bromberg, L. “Security Considerations for JSON Web Tokens,” <em>RFC 8725</em>, June 2020.<a href="#section-15.1-1.8.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.8">
+            <strong>[RFC8725]</strong> Bromberg, L. “Security Considerations for JSON Web Tokens,” <em>RFC 8725</em>, June 2020.<a href="#section-15.1-1.8" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.9">
-            <p id="section-15.1-1.9.1"><strong>[RFC6838]</strong> IANA. “Media Types,” <em>RFC 6838</em>, June 2013.<a href="#section-15.1-1.9.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.9">
+            <strong>[RFC6838]</strong> IANA. “Media Types,” <em>RFC 6838</em>, June 2013.<a href="#section-15.1-1.9" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.10">
-            <p id="section-15.1-1.10.1"><strong>ISO/IEC 24760-1:2019</strong>, “IT Security – A framework for identity management – Part 1: Terminology and concepts.”<a href="#section-15.1-1.10.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.10">
+            <strong>ISO/IEC 24760-1:2019</strong>, “IT Security – A framework for identity management – Part 1: Terminology and concepts.”<a href="#section-15.1-1.10" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.11">
-            <p id="section-15.1-1.11.1"><strong>OpenID.Core</strong> – “OpenID Connect Core 1.0 incorporating errata set 2,” available at <a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>.<a href="#section-15.1-1.11.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.11">
+            <strong>OpenID.Core</strong> – “OpenID Connect Core 1.0 incorporating errata set 2,” available at <a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>.<a href="#section-15.1-1.11" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.1-1.12">
-            <p id="section-15.1-1.12.1"><strong>OpenID.Enterprise</strong> – "OpenID Connect Enterprise Extensions 1.0," available at <a href="https://openid.net/specs/openid-connect-enterprise-extensions-1_0.html">https://openid.net/specs/openid-connect-enterprise-extensions-1_0.html</a>.<a href="#section-15.1-1.12.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.1-1.12">
+            <strong>OpenID.Enterprise</strong> – "OpenID Connect Enterprise Extensions 1.0," available at <a href="https://openid.net/specs/openid-connect-enterprise-extensions-1_0.html">https://openid.net/specs/openid-connect-enterprise-extensions-1_0.html</a>.<a href="#section-15.1-1.12" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -3106,12 +3105,12 @@ established by <a href="#RFC7591">RFC7591</a>.<a href="#section-14.2-1" class="p
         <h3 id="name-informative-references">
 <a href="#section-15.2" class="section-number selfRef">15.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
-<ul class="normal">
-<li class="normal" id="section-15.2-1.1">
-            <p id="section-15.2-1.1.1"><strong>IANA JSON Web Token Claims Registry</strong>, available at <a href="https://www.iana.org/assignments/jwt/jwt.xhtml">https://www.iana.org/assignments/jwt/jwt.xhtml</a>.<a href="#section-15.2-1.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-15.2-1.1">
+            <strong>IANA JSON Web Token Claims Registry</strong>, available at <a href="https://www.iana.org/assignments/jwt/jwt.xhtml">https://www.iana.org/assignments/jwt/jwt.xhtml</a>.<a href="#section-15.2-1.1" class="pilcrow">¶</a>
 </li>
-          <li class="normal" id="section-15.2-1.2">
-            <p id="section-15.2-1.2.1"><strong>IANA OAuth Parameters</strong>, available at <a href="https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#client-metadata">https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#client-metadata</a>.<a href="#section-15.2-1.2.1" class="pilcrow">¶</a></p>
+          <li class="compact" id="section-15.2-1.2">
+            <strong>IANA OAuth Parameters</strong>, available at <a href="https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#client-metadata">https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#client-metadata</a>.<a href="#section-15.2-1.2" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -3178,48 +3177,35 @@ specification.<a href="#appendix-B-3" class="pilcrow">¶</a></p>
 <p id="appendix-C-2">-00<a href="#appendix-C-2" class="pilcrow">¶</a></p>
 <p id="appendix-C-3">initial draft<a href="#appendix-C-3" class="pilcrow">¶</a></p>
 <p id="appendix-C-4">-01<a href="#appendix-C-4" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-C-5.1">
-          <p id="appendix-C-5.1.1">rename <code>commands_uri</code> to <code>commands_endpoint</code><a href="#appendix-C-5.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-C-5.1">rename <code>commands_uri</code> to <code>commands_endpoint</code><a href="#appendix-C-5.1" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.2">
-          <p id="appendix-C-5.2.1">added <code>audit</code> account command<a href="#appendix-C-5.2.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.2">added <code>audit</code> account command<a href="#appendix-C-5.2" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.3">
-          <p id="appendix-C-5.3.1">change <code>aud</code> to be the <code>commands_endpoint</code> and add <code>client_id</code> as a separate claim<a href="#appendix-C-5.3.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.3">change <code>aud</code> to be the <code>commands_endpoint</code> and add <code>client_id</code> as a separate claim<a href="#appendix-C-5.3" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.4">
-          <p id="appendix-C-5.4.1">add <code>error</code> as another event type in tenant SSE response<a href="#appendix-C-5.4.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.4">add <code>error</code> as another event type in tenant SSE response<a href="#appendix-C-5.4" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.5">
-          <p id="appendix-C-5.5.1">add async commands, <code>callback_endpoint</code> to OP metadata, and <code>callback_token</code> for async response and <code>metadata</code> request<a href="#appendix-C-5.5.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.5">add async commands, <code>callback_endpoint</code> to OP metadata, and <code>callback_token</code> for async response and <code>metadata</code> request<a href="#appendix-C-5.5" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.6">
-          <p id="appendix-C-5.6.1">add error messages for restarting a stream that cannot be restarted<a href="#appendix-C-5.6.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.6">add error messages for restarting a stream that cannot be restarted<a href="#appendix-C-5.6" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.7">
-          <p id="appendix-C-5.7.1">add <code>roles</code> claims and <code>roles</code> metadata<a href="#appendix-C-5.7.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.7">add <code>roles</code> claims and <code>roles</code> metadata<a href="#appendix-C-5.7" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.8">
-          <p id="appendix-C-5.8.1">add <code>last_access</code> claim for RP to communicate last time user accessed the resource off_line<a href="#appendix-C-5.8.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.8">add <code>last_access</code> claim for RP to communicate last time user accessed the resource off_line<a href="#appendix-C-5.8" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-5.9">
-          <p id="appendix-C-5.9.1">minor edits and structural cleanup<a href="#appendix-C-5.9.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-5.9">minor edits and structural cleanup<a href="#appendix-C-5.9" class="pilcrow">¶</a>
 </li>
       </ul>
 <p id="appendix-C-6">-02<a href="#appendix-C-6" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="appendix-C-7.1">
-          <p id="appendix-C-7.1.1">added <code>aud_sub</code> as claim in commands and property from RP in audit reponses<a href="#appendix-C-7.1.1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-C-7.1">added <code>aud_sub</code> as claim in commands and property from RP in audit reponses<a href="#appendix-C-7.1" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-7.2">
-          <p id="appendix-C-7.2.1">Metadata Response: Added <code>aud_sub_required</code> response property (OPTIONAL) normatively indicating RP requirement to receive <code>aud_sub</code> in subsequent Account Commands.<a href="#appendix-C-7.2.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-7.2">Metadata Response: Added <code>aud_sub_required</code> response property (OPTIONAL) normatively indicating RP requirement to receive <code>aud_sub</code> in subsequent Account Commands.<a href="#appendix-C-7.2" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-7.3">
-          <p id="appendix-C-7.3.1">collected all normative claims and properties into new "Claims and Properties" section centralizing definitions of all Command Token claims and response properties<a href="#appendix-C-7.3.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-7.3">collected all normative claims and properties into new "Claims and Properties" section centralizing definitions of all Command Token claims and response properties<a href="#appendix-C-7.3" class="pilcrow">¶</a>
 </li>
-        <li class="normal" id="appendix-C-7.4">
-          <p id="appendix-C-7.4.1">Command Token: Introduced normative baseline claim sets for Account vs Tenant Commands; clarified that only listed claims plus command-specific additions may appear (tightening allowed claims surface).<a href="#appendix-C-7.4.1" class="pilcrow">¶</a></p>
+        <li class="compact" id="appendix-C-7.4">Command Token: Introduced normative baseline claim sets for Account vs Tenant Commands; clarified that only listed claims plus command-specific additions may appear (tightening allowed claims surface).<a href="#appendix-C-7.4" class="pilcrow">¶</a>
 </li>
       </ul>
 </section>
